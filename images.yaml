@@ -1,0 +1,331 @@
+# Third-party images the fleet pulls, copied by digest.
+# source is the upstream ref with its tag. digest is the manifest
+# copied (the multi-arch index when the pin is an index).
+# target is ghcr.io/100monkeys-ai/mirror/<source>. When one tag is
+# pinned at two digests, the tag target names the digest production
+# or the runtime registry pins, and the other target is :sha256-<hex>.
+# used_by is repo:path on the ref that pulls it (open PR head where
+# one changes the ref: aegis-orchestrator PR 668, aegis-platform-deployment
+# PR 106; otherwise origin/main).
+images:
+  - source: cgr.dev/chainguard/minio:sha256-de89cccd6cb19f505bf85c8a36f099414dc7a372c0e16abd2170ebaada9cc99f
+    digest: sha256:de89cccd6cb19f505bf85c8a36f099414dc7a372c0e16abd2170ebaada9cc99f
+    target: ghcr.io/100monkeys-ai/mirror/cgr.dev/chainguard/minio:sha256-de89cccd6cb19f505bf85c8a36f099414dc7a372c0e16abd2170ebaada9cc99f
+    used_by:
+      - nuclear-notes:.github/workflows/ci.yml
+  - source: docker.io/chrislusf/seaweedfs:latest
+    digest: sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/chrislusf/seaweedfs:latest
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+  - source: docker.io/grafana/grafana:10.4.0
+    digest: sha256:f9811e4e687ffecf1a43adb9b64096c50bc0d7a782f8608530f478b6542de7d5
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/grafana/grafana:10.4.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+  - source: docker.io/grafana/loki:3.0.0
+    digest: sha256:757b5fadf816a1396f1fea598152947421fa49cb8b2db1ddd2a6e30fae003253
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/grafana/loki:3.0.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+  - source: docker.io/grafana/promtail:3.0.0
+    digest: sha256:d3de3da9431cfbe74a6a94555050df5257f357e827be8e63f8998d509c37af8b
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/grafana/promtail:3.0.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+  - source: docker.io/jaegertracing/all-in-one:1.55
+    digest: sha256:f6b5d09073f14f76873d300f565a6691d815e81bea8e07e1dc3ff67e0596dd4e
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/jaegertracing/all-in-one:1.55
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+  - source: docker.io/library/debian:bookworm-slim
+    digest: sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/library/debian:bookworm-slim
+    used_by:
+      - aegis-cortex:Dockerfile
+  - source: docker.io/library/node:24-slim
+    digest: sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/library/node:24-slim
+    used_by:
+      - zaru-client:Dockerfile
+  - source: docker.io/library/postgres:15-alpine
+    digest: sha256:2e7e6344f4d7374d441fadcf75f78025c797f3cc96938d7af60b733f10b43fe4
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/library/postgres:15-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+      - zaru-client:docker-compose.yml
+  - source: docker.io/library/rust:1.98.1-bookworm
+    digest: sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/library/rust:1.98.1-bookworm
+    used_by:
+      - aegis-cortex:Dockerfile
+  - source: docker.io/moby/buildkit:buildx-stable-1
+    digest: sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/moby/buildkit:buildx-stable-1
+    used_by:
+      - aegis-cortex:.github/workflows/docker-publish.yml
+  - source: docker.io/ollama/ollama:latest
+    digest: sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/ollama/ollama:latest
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+  - source: docker.io/portainer/portainer-ce:lts
+    digest: sha256:4d616db18cfeb5dd41a69c0958bc825c84483ea9cde1106eb82a5d26f3bd8b0e
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/portainer/portainer-ce:lts
+    used_by:
+      - aegis-platform-deployment:portainer/pod-portainer.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+  - source: docker.io/qdrant/qdrant:v1.17.1
+    digest: sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/qdrant/qdrant:v1.17.1
+    used_by:
+      - aegis-platform-deployment:podman/pods/cortex/pod-cortex.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+  - source: docker.io/temporalio/auto-setup:1.23.0
+    digest: sha256:60477e89d5b19d25e14c1d1335b2f400ff0146065fb6b2f5e7767f9edd8e77a2
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/temporalio/auto-setup:1.23.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/temporal/pod-temporal.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+  - source: docker.io/temporalio/ui:2.21.3
+    digest: sha256:bab8539d08c8dd4be90c0f05ecd2429fc60a0d5d80f324573781a97e9f5c0872
+    target: ghcr.io/100monkeys-ai/mirror/docker.io/temporalio/ui:2.21.3
+    used_by:
+      - aegis-platform-deployment:podman/pods/temporal/pod-temporal.yaml
+      - aegis-platform-deployment:.github/base-images-allow
+      - aegis-orchestrator:cli/templates/stack/docker-compose.yml
+  - source: ghcr.io/chrislusf/seaweedfs:4.55
+    digest: sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    target: ghcr.io/100monkeys-ai/mirror/ghcr.io/chrislusf/seaweedfs:4.55
+    used_by:
+      - aegis-platform-deployment:podman/pods/storage/pod-storage.yaml
+  - source: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.99.0
+    digest: sha256:42d938c88a19388fc6a37dca64a3643874aba92b88df8ca985eeda3421c8cc80
+    target: ghcr.io/100monkeys-ai/mirror/ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.99.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+  - source: public.ecr.aws/docker/library/alpine:3.20
+    digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/alpine:3.20
+    used_by:
+      - aegis-orchestrator:cli/src/commands/uninstall.rs
+  - source: public.ecr.aws/docker/library/alpine:3.24
+    digest: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/alpine:3.24
+    used_by:
+      - aegis-orchestrator:docker/Dockerfile.git
+      - aegis-orchestrator:docker/Dockerfile.pgbouncer
+      - aegis-orchestrator:orchestrator/core/src/application/git_test_server.rs
+  - source: public.ecr.aws/docker/library/buildpack-deps:bookworm-curl
+    digest: sha256:47829a8a72a39ce95fd43d0676572a3e6b7488caa2d6cadae9fe90b0ff77e755
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/buildpack-deps:bookworm-curl
+    used_by:
+      - aegis-orchestrator:cli/templates/workflows/skill-import.yaml
+  - source: public.ecr.aws/docker/library/caddy:2.9-alpine
+    digest: sha256:b4e3952384eb9524a887633ce65c752dd7c71314d2c2acf98cd5c715aaa534f0
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/caddy:2.9-alpine
+    used_by:
+      - aegis-platform-deployment:podman/pods/zaru-edge/Dockerfile.caddy
+  - source: public.ecr.aws/docker/library/caddy:2.9-builder
+    digest: sha256:1609bfce85bd4452a875e4d459f25e602c484b5a36e9c015511b5bdbd3539784
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/caddy:2.9-builder
+    used_by:
+      - aegis-platform-deployment:podman/pods/zaru-edge/Dockerfile.caddy
+  - source: public.ecr.aws/docker/library/debian:bookworm-slim
+    digest: sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/debian:sha256-7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
+    used_by:
+      - aegis-orchestrator:docker/Dockerfile.model-whisper
+  - source: public.ecr.aws/docker/library/debian:bookworm-slim
+    digest: sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/debian:bookworm-slim
+    used_by:
+      - aegis-seal-gateway:Dockerfile
+      - nuclear-notes:services/embedder/Dockerfile
+  - source: public.ecr.aws/docker/library/golang:1.20-alpine
+    digest: sha256:e47f121850f4e276b2b210c56df3fda9191278dd84a3a442bfe0b09934462a8f
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/golang:1.20-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/golang:1.21-alpine
+    digest: sha256:2414035b086e3c42b99654c8b26e6f5b1b1598080d65fd03c7f499552ff4dc94
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/golang:1.21-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/node:18-alpine
+    digest: sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:18-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/node:20-alpine
+    digest: sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:20-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-orchestrator:orchestrator/core/src/domain/workflow.rs
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/node:22-alpine
+    digest: sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:22-alpine
+    used_by:
+      - nuclear-notes:apps/web/Dockerfile
+  - source: public.ecr.aws/docker/library/node:24-bookworm
+    digest: sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:24-bookworm
+    used_by:
+      - aegis-orchestrator:cli/templates/workflows/cloudflare-pages-deploy.yaml
+  - source: public.ecr.aws/docker/library/node:24-bookworm-slim
+    digest: sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:24-bookworm-slim
+    used_by:
+      - aegis-orchestrator:cli/templates/workflows/cloudflare-pages-deploy.yaml
+  - source: public.ecr.aws/docker/library/node:24-slim
+    digest: sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/node:24-slim
+    used_by:
+      - aegis-temporal-worker:Dockerfile
+  - source: public.ecr.aws/docker/library/postgres:15-alpine
+    digest: sha256:d8b7ec839863b06e7767043b78fe457abac4a467d515669f33db72fa6a232f0d
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/postgres:15-alpine
+    used_by:
+      - aegis-platform-deployment:podman/pods/database/pod-database.yaml
+  - source: public.ecr.aws/docker/library/postgres:15-alpine
+    digest: sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/postgres:sha256-f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81
+    used_by:
+      - aegis-orchestrator:.github/workflows/pipeline.yml
+      - aegis-orchestrator:.github/workflows/crates-publish.yml
+      - aegis-temporal-worker:.github/workflows/ci.yml
+  - source: public.ecr.aws/docker/library/postgres:16
+    digest: sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/postgres:16
+    used_by:
+      - aegis-seal-gateway:.github/workflows/ci.yml
+      - aegis-seal-gateway:.github/workflows/crates-publish.yml
+  - source: public.ecr.aws/docker/library/postgres:18-alpine
+    digest: sha256:5a7b763f3942d5a6fb42d1d966db8b86de69dfb6ebe7a95670231bc110622a9d
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/postgres:18-alpine
+    used_by:
+      - aegis-platform-deployment:scripts/production-db-move-vm.sh
+  - source: public.ecr.aws/docker/library/postgres:18-bookworm
+    digest: sha256:d61945156bb80d74caf2b77220d826eca2c1bc4e28fc8d9a4b3b7addd490ad3d
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/postgres:18-bookworm
+    used_by:
+      - nuclear-notes:.github/actions/postgres/Dockerfile
+  - source: public.ecr.aws/docker/library/python:3.10-slim
+    digest: sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/python:3.10-slim
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/python:3.11-slim
+    digest: sha256:0dd364ba7e10242f07755449e3a3d0e35f9efd987952737b90def6709ab0c5ce
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/python:sha256-0dd364ba7e10242f07755449e3a3d0e35f9efd987952737b90def6709ab0c5ce
+    used_by:
+      - aegis-orchestrator:docker/Dockerfile.document-renderer
+  - source: public.ecr.aws/docker/library/python:3.11-slim
+    digest: sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/python:3.11-slim
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-orchestrator:orchestrator/core/src/domain/workflow.rs
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+      - aegis-platform-deployment:scripts/validate-stack.sh
+  - source: public.ecr.aws/docker/library/python:3.12-slim
+    digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/python:3.12-slim
+    used_by:
+      - aegis-orchestrator:cli/templates/workflows/builtin-intent-to-execution.yaml
+      - nuclear-notes:services/mineru/Dockerfile
+  - source: public.ecr.aws/docker/library/python:3.9-slim
+    digest: sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/python:3.9-slim
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/rust:1-slim-bookworm
+    digest: sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/rust:1-slim-bookworm
+    used_by:
+      - nuclear-notes:services/embedder/Dockerfile
+  - source: public.ecr.aws/docker/library/rust:1.74-alpine
+    digest: sha256:e6e45a7d5d8b7acb2a2915a35c4b12868b6cc089da61f4fbbb719673f2fcd60c
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/rust:1.74-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/rust:1.75-alpine
+    digest: sha256:65aa0b28d02612a3811a7fd0c65b56e4ba766c35cef71965f1cacae7555771a0
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/rust:1.75-alpine
+    used_by:
+      - aegis-orchestrator:cli/templates/stack/runtime-registry.yaml
+      - aegis-platform-deployment:podman/pods/core/runtime-registry.yaml
+  - source: public.ecr.aws/docker/library/rust:1.98.1
+    digest: sha256:a8a5f0a1e5fe7dfe1d352591e4a1c7dd2c08fd70475cae872cf3458ba0df0546
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/rust:1.98.1
+    used_by:
+      - aegis-orchestrator:docker/Dockerfile.runtime
+  - source: public.ecr.aws/docker/library/rust:1.98.1-bookworm
+    digest: sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/rust:1.98.1-bookworm
+    used_by:
+      - aegis-seal-gateway:Dockerfile
+  - source: public.ecr.aws/docker/library/ubuntu:24.04
+    digest: sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/docker/library/ubuntu:24.04
+    used_by:
+      - aegis-orchestrator:docker/Dockerfile
+      - aegis-orchestrator:docker/Dockerfile.builder
+      - aegis-orchestrator:docker/Dockerfile.runtime
+      - aegis-orchestrator:docker/Dockerfile.runtime-slim
+  - source: public.ecr.aws/vend/moby/buildkit:buildx-stable-1
+    digest: sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
+    target: ghcr.io/100monkeys-ai/mirror/public.ecr.aws/vend/moby/buildkit:buildx-stable-1
+    used_by:
+      - aegis-seal-gateway:.github/workflows/docker-pr.yml
+      - aegis-seal-gateway:.github/workflows/docker-publish.yml
+      - aegis-platform-deployment:.github/workflows/docker-publish.yml
+      - nuclear-notes:.github/workflows/ci.yml
+  - source: quay.io/jaegertracing/all-in-one:1.55
+    digest: sha256:f6b5d09073f14f76873d300f565a6691d815e81bea8e07e1dc3ff67e0596dd4e
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/jaegertracing/all-in-one:1.55
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+  - source: quay.io/keycloak/keycloak:26.8.0
+    digest: sha256:27b3230fbabb8c9ff3c66c864cf09dcd8a41aca82e5100679d109ef0eeb05741
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/keycloak/keycloak:26.8.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/iam/pod-iam.yaml
+  - source: quay.io/keycloak/keycloak:26.8.0
+    digest: sha256:d79bc4bf1c54e802735ef91926b5c003de1fbb50b1a93382611972277219c9ad
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/keycloak/keycloak:sha256-d79bc4bf1c54e802735ef91926b5c003de1fbb50b1a93382611972277219c9ad
+    used_by:
+      - aegis-orchestrator:.github/workflows/pipeline.yml
+  - source: quay.io/openbao/openbao:2.5.5
+    digest: sha256:6150c4a6b62067db6141c8da7a6a6b5763f4f47c315343d0c848b40fecdfd452
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/openbao/openbao:2.5.5
+    used_by:
+      - aegis-platform-deployment:podman/pods/secrets/pod-secrets.yaml
+      - aegis-platform-deployment:scripts/production-db-move-vm.sh
+  - source: quay.io/prometheus/alertmanager:v0.34.1
+    digest: sha256:e9733bafb1bdef9b00e25a21f8f99dc26a22224bf16641ad754d1649f4c3357a
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/prometheus/alertmanager:v0.34.1
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+  - source: quay.io/prometheus/prometheus:v2.51.0
+    digest: sha256:5ccad477d0057e62a7cd1981ffcc43785ac10c5a35522dc207466ff7e7ec845f
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/prometheus/prometheus:v2.51.0
+    used_by:
+      - aegis-platform-deployment:podman/pods/observability/pod-observability.yaml
+  - source: quay.io/prometheuscommunity/postgres-exporter:v0.19.1
+    digest: sha256:e96064f876226d94bb6ce48a4c4b3dd76edba91168ec1ab024e5c4b959310b0f
+    target: ghcr.io/100monkeys-ai/mirror/quay.io/prometheuscommunity/postgres-exporter:v0.19.1
+    used_by:
+      - aegis-platform-deployment:podman/pods/database/pod-database.yaml

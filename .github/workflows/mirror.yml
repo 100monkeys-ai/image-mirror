@@ -1,0 +1,33 @@
+name: mirror
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - images.yaml
+  workflow_dispatch:
+  schedule:
+    # Monday 15:00 UTC. Copies the digests in images.yaml; it does not
+    # follow a tag that moved. A new digest is a new images.yaml entry.
+    - cron: "0 15 * * 1"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install skopeo
+        run: sudo apt-get update && sudo apt-get install -y skopeo
+      - name: Copy images by digest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        run: scripts/mirror.sh
