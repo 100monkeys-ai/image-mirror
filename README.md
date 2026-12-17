@@ -48,8 +48,10 @@ A source that refuses the runner (Docker Hub and public ECR both do, intermitten
 
 ## Visibility
 
-ghcr.io is the Container registry. It uses granular permissions, not repository-scoped packages, so a package pushed from this public repository does not become public just because the repository is public.
+Hosts and runners pull the mirrors with no credentials, so every mirror package must be public.
 
-GitHub's documentation ("Configuring a package's access control and visibility") says a package linked to a repository inherits the repository's access permissions but not its visibility. The documented way to link before the first publish is the image label `org.opencontainers.image.source=https://github.com/100monkeys-ai/image-mirror`. Adding that label rewrites the image config, which changes the digest. This mirror copies the upstream manifest unchanged, so the workflow does not add the label.
+A package this workflow pushes is linked to this repository, and takes the repository's public visibility. Every `mirror/*` package in the organization is public and linked to `100monkeys-ai/image-mirror`. GitHub's REST API has no endpoint that sets a package's visibility, so the workflow does not try to.
 
-Anonymous pulls need the package's own visibility set to public. After each copy, the workflow calls `PUT /orgs/100monkeys-ai/packages/container/<name>/visibility` with `{"visibility":"public"}`. The package name is the path under `ghcr.io/100monkeys-ai/`, with slashes encoded. A public Container registry package can be pulled without logging in. That is the property hosts and runners need.
+After each copy, `scripts/check-visibility.sh` reads the package with `GET /orgs/100monkeys-ai/packages/container/<name>`, the name being the path under `ghcr.io/100monkeys-ai/` with slashes encoded. A package that is not `public`, or that the API will not answer for, fails the run, and the failure names it. To fix one, open the package's settings on GitHub and change its visibility to public.
+
+`scripts/test-check-visibility.sh` runs the check against a stub `gh` on every pull request.

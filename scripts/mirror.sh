@@ -78,27 +78,6 @@ copy_retry() {
   return 1
 }
 
-publish() {
-  # Container registry packages do not inherit visibility. See README.
-  local target=$1 name encoded
-  name=${target#ghcr.io/100monkeys-ai/}
-  name=${name%:*}
-  encoded=$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=""))' "$name")
-  local attempt
-  for attempt in 1 2 3 4 5; do
-    if gh api --method PUT -H "Accept: application/vnd.github+json" \
-      "/orgs/100monkeys-ai/packages/container/${encoded}/visibility" \
-      -f visibility=public >/dev/null; then
-      return 0
-    fi
-    echo "visibility attempt ${attempt}/5 failed for ${name}" >&2
-    if [[ "$attempt" -lt 5 ]]; then
-      sleep $((2 ** attempt))
-    fi
-  done
-  return 1
-}
-
 for record in "${records[@]}"; do
   IFS=$'\t' read -r source digest target host_path <<<"$record"
   src="${host_path}@${digest}"
@@ -146,8 +125,8 @@ for record in "${records[@]}"; do
     failed+=("${source} ${digest} (verify ${got:-missing})")
     continue
   fi
-  if ! publish "$target"; then
-    failed+=("${source} ${digest} (visibility)")
+  if ! "$root/scripts/check-visibility.sh" "$target"; then
+    failed+=("${source} ${digest} (not public)")
     continue
   fi
   echo "ok: ${target}"
