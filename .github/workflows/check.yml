@@ -17,3 +17,5 @@ jobs:
         run: scripts/check-images.sh
       - name: the check fails a bad fixture and passes the real file
         run: scripts/test-check-images.sh
+      - name: the visibility check reads, and fails a package that is not public
+        run: scripts/test-check-visibility.sh
